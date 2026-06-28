@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argoz CRM — Built for Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange:      #E8590C;
+      --orange-l:    #FF7A35;
+      --orange-pale: #FFF3ED;
+      --orange-mid:  #FDE0CF;
+      --black:       #111111;
+      --gray-900:    #1F2937;
+      --gray-700:    #374151;
+      --gray-500:    #6B7280;
+      --gray-300:    #D1D5DB;
+      --gray-100:    #F3F4F6;
+      --gray-50:     #F9FAFB;
+      --white:       #FFFFFF;
+      --border:      #E5E7EB;
+      --font-display:'Playfair Display', Georgia, serif;
+      --font-body:   'Inter', system-ui, sans-serif;
+      --r:           8px;
+      --r-lg:        14px;
+      --max-w:       1180px;
+      --ease:        cubic-bezier(0.4,0,0.2,1);
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:   0 4px 16px rgba(0,0,0,.08);
+      --shadow-lg:   0 12px 40px rgba(0,0,0,.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); line-height: 1.65; font-size: 16px; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+    .center { text-align: center; }
+    .center .sec-sub { margin: 0 auto; }
+    .diff-header.center, .feat-header.center, .screenshots-intro.center, .int-header.center { margin-left: auto; margin-right: auto; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── NAVBAR ─── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-brand { font-family: var(--font-body); font-size: 20px; font-weight: 800; letter-spacing: .05em; color: var(--black); }
+    .nav-brand span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-700); transition: color .2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: var(--white) !important;
+      padding: 9px 20px; border-radius: var(--r);
+      font-weight: 700; font-size: 14px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { background: var(--orange-l); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,89,12,.3); }
+    .nav-toggle { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--black); border-radius: 2px; }
+
+    /* ─── SECTION BASE ─── */
+    .sec { padding: 96px 0; }
+    .sec-alt { background: var(--gray-100); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--orange); font-weight: 700; margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--orange); display: block; }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800; color: var(--black); line-height: 1.18; margin-bottom: 16px;
+    }
+    .sec-sub { font-size: 16px; color: var(--gray-500); line-height: 1.8; max-width: 580px; }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 700; border-radius: var(--r); transition: all .2s; }
+    .btn-primary { background: var(--orange); color: var(--white); padding: 13px 28px; font-size: 15px; }
+    .btn-primary:hover { background: var(--orange-l); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,89,12,.35); }
+    .btn-outline { background: var(--white); color: var(--gray-900); border: 1.5px solid var(--border); padding: 12px 24px; font-size: 14px; }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--white);
+      padding: 50px 0 80px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    /* Subtle dot grid */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, var(--gray-300) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: .45;
+      pointer-events: none;
+    }
+    /* Warm wash behind content */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,243,237,.8) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 760px; margin: 0 auto; text-align: center;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.5vw, 62px);
+      color: var(--black); line-height: 1.1; font-weight: 800;
+      margin-bottom: 22px;
+      animation: fadeUp .5s .1s var(--ease) both;
+    }
+    .hero h1 em { font-style: italic; color: var(--orange); }
+    .hero-desc {
+      font-size: 17px; color: var(--gray-500); line-height: 1.8;
+      margin-bottom: 36px; max-width: 580px; margin-left: auto; margin-right: auto;
+      animation: fadeUp .5s .18s var(--ease) both;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; animation: fadeUp .5s .25s var(--ease) both; }
+    .hero-trust {
+      display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 48px;
+      padding-top: 40px; border-top: 1px solid var(--border);
+      animation: fadeUp .5s .32s var(--ease) both;
+      flex-wrap: wrap;
+    }
+    .trust-label { font-size: 12px; color: var(--gray-500); font-weight: 500; white-space: nowrap; }
+    .trust-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .trust-pill {
+      font-size: 12px; color: var(--gray-700); font-weight: 500;
+      padding: 5px 12px; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--white);
+    }
+
+    /* ─── STATS STRIP ─── */
+    .stats-strip { background: var(--white); border-bottom: 1px solid var(--border); }
+    .stats-inner { display: grid; grid-template-columns: repeat(3,1fr); }
+    .stat-cell {
+      padding: 40px 36px; text-align: center; position: relative;
+    }
+    .stat-cell::after {
+      content: ''; position: absolute; top: 20%; right: 0;
+      width: 1px; height: 60%; background: var(--border);
+    }
+    .stat-cell:last-child::after { display: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 800;
+      color: var(--orange); line-height: 1; display: block;
+      letter-spacing: -.02em;
+    }
+    .stat-num-counter { display: inline-block; }
+    .stat-label { font-size: 13px; color: var(--gray-500); margin-top: 8px; font-weight: 500; }
+    .stat-bar { width: 28px; height: 2px; background: var(--orange-mid); margin: 8px auto 0; border-radius: 2px; }
+
+    /* ─── ABOUT ─── */
+    .about-section {
+      padding: 140px 0 110px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-section::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 64px; height: 3px; border-radius: 2px;
+      background: var(--orange);
+    }
+    .about-section .eyebrow { justify-content: center; }
+    .about-section > .container > .center { max-width: 640px; margin: 0 auto; }
+    .about-layout {
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 64px; align-items: center;
+      margin-top: 52px;
+    }
+    .about-points { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+    .about-point { display: flex; align-items: flex-start; gap: 12px; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+    .about-point.visible { opacity: 1; transform: translateY(0); }
+    .about-point-check {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--orange); display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .about-point-check svg { width: 12px; height: 12px; color: var(--white); }
+    .about-point p { font-size: 14.5px; color: var(--gray-700); line-height: 1.6; }
+    .about-point strong { color: var(--black); font-weight: 700; }
+    .about-visual {
+      background: var(--white); border-radius: var(--r-lg);
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+      padding: 30px;
+    }
+    .about-visual-label {
+      font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gray-500); font-weight: 700; margin-bottom: 18px;
+    }
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pillar-card {
+      background: var(--gray-50); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+      transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .2s, box-shadow .2s;
+      opacity: 0; transform: translateY(14px);
+    }
+    .pillar-card.visible { opacity: 1; transform: translateY(0); }
+    .pillar-card:hover { border-color: var(--orange-mid); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .pillar-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--orange-pale); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .pillar-icon svg { width: 17px; height: 17px; color: var(--orange); }
+    .pillar-card h5 { font-size: 13px; font-weight: 700; color: var(--black); margin-bottom: 4px; line-height: 1.3; }
+    .pillar-card p { font-size: 11.5px; color: var(--gray-500); line-height: 1.5; }
+    .about-quote {
+      margin-top: 18px; padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .about-quote span { font-size: 12.5px; color: var(--gray-500); font-style: italic; }
+    @media (max-width: 960px) {
+      .about-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ─── DIFFERENTIATORS ─── */
+    .diff-section { padding: 96px 0; background: var(--white); }
+    .diff-header { max-width: 560px; margin-bottom: 56px; }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .diff-card {
+      background: var(--white);
+      padding: 40px 36px;
+      position: relative;
+      transition: background .25s;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease), background .25s;
+    }
+    .diff-card.visible { opacity: 1; transform: translateY(0); }
+    .diff-card:hover { background: var(--gray-50); }
+    .diff-num {
+      font-family: var(--font-display);
+      font-size: 11px; font-weight: 700; color: var(--orange);
+      letter-spacing: .12em; margin-bottom: 20px; display: block;
+    }
+    .diff-card-head {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 14px;
+    }
+    .diff-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--orange-pale);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .diff-icon svg { width: 20px; height: 20px; color: var(--orange); }
+    .diff-card h3 { font-size: 17px; font-weight: 700; color: var(--black); line-height: 1.3; margin: 0; }
+    .diff-card p { font-size: 14px; color: var(--gray-500); line-height: 1.8; }
+
+    /* ─── FEATURES TABS ─── */
+    .feat-section { padding: 96px 0; background: var(--gray-50); }
+    .feat-header { margin-bottom: 48px; }
+    .feat-tabs {
+      display: flex; gap: 0;
+      background: var(--white); border-radius: var(--r-lg);
+      padding: 5px; margin: 0 auto 40px;
+      border: 1px solid var(--border);
+      width: fit-content;
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-tab {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 22px; font-size: 13px; font-family: var(--font-body);
+      font-weight: 600; color: var(--gray-500); cursor: pointer;
+      border: none; background: none; border-radius: calc(var(--r-lg) - 3px);
+      transition: color .2s, background .2s;
+    }
+    .feat-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .feat-tab.active { color: var(--white); background: var(--orange); }
+    .feat-tab:hover:not(.active) { color: var(--black); background: var(--gray-100); }
+    .feat-panel { display: none; }
+    .feat-panel.active { display: block; }
+    .feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .feat-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 26px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease), box-shadow .2s, border-color .2s;
+    }
+    .feat-card.visible { opacity: 1; transform: translateY(0); }
+    .feat-card:hover { box-shadow: var(--shadow-md); border-color: var(--orange-mid); }
+    .feat-card-icon {
+      width: 40px; height: 40px; border-radius: 9px;
+      background: var(--orange-pale); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-card-icon svg { width: 19px; height: 19px; color: var(--orange); }
+    .feat-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 7px; color: var(--black); }
+    .feat-card p { font-size: 13px; color: var(--gray-500); line-height: 1.75; }
+
+    /* ─── CAROUSEL ─── */
+    .carousel-section { padding: 96px 0; background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .screenshots-intro { margin-bottom: 48px; }
+    .carousel-wrapper { position: relative; }
+    .carousel-track-outer { overflow: hidden; border-radius: var(--r-lg); }
+    .carousel-track { display: flex; transition: transform .45s var(--ease); will-change: transform; }
+    .carousel-slide { flex: 0 0 calc(33.333% - 16px); margin-right: 24px; cursor: pointer; }
+    .carousel-slide:last-child { margin-right: 0; }
+    .carousel-img-wrap {
+      border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--gray-50); aspect-ratio: 16/10;
+      display: flex; align-items: center; justify-content: center; position: relative;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .carousel-slide:hover .carousel-img-wrap { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--orange-mid); }
+    .carousel-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel-img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .carousel-img-placeholder svg { width: 32px; height: 32px; color: var(--gray-300); }
+    .carousel-img-placeholder span { font-size: 12px; color: var(--gray-300); }
+    .carousel-img-wrap::after { content: '⤢'; position: absolute; top: 10px; right: 10px; background: var(--orange); color: white; width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; opacity: 0; transition: opacity .2s; }
+    .carousel-slide:hover .carousel-img-wrap::after { opacity: 1; }
+    .carousel-label { margin-top: 14px; }
+    .carousel-label h4 { font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+    .carousel-label p { font-size: 12px; color: var(--gray-500); }
+    .carousel-arrow {
+      position: absolute; top: calc(50% - 28px); transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+      box-shadow: var(--shadow-sm);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .carousel-arrow:hover { border-color: var(--orange); box-shadow: 0 4px 16px rgba(232,89,12,.15); }
+    .carousel-arrow:disabled { opacity: .35; cursor: not-allowed; }
+    .carousel-arrow svg { width: 18px; height: 18px; color: var(--gray-700); }
+    .carousel-arrow.prev { left: -22px; }
+    .carousel-arrow.next { right: -22px; }
+    .carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 28px; }
+    .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gray-300); border: none; cursor: pointer; transition: background .2s, width .2s; }
+    .carousel-dot.active { background: var(--orange); width: 22px; border-radius: 4px; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.85); align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 92vw; max-height: 92vh; position: relative; }
+    .lightbox-inner img { max-width: 90vw; max-height: 82vh; border-radius: 10px; object-fit: contain; }
+    .lightbox-caption { text-align: center; margin-top: 14px; color: rgba(255,255,255,.7); font-size: 15px; font-weight: 600; }
+    .lightbox-close { position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: white; border: none; cursor: pointer; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .lightbox-placeholder { width: 70vw; max-width: 900px; aspect-ratio: 16/9; background: #1c1c1c; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
+    .lightbox-placeholder svg { width: 44px; height: 44px; color: #444; }
+    .lightbox-placeholder span { color: #666; font-size: 14px; }
+
+    /* ─── REPORTS ─── */
+    .reports-section { padding: 96px 0; background: var(--gray-50); }
+    .reports-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 52px; }
+    .report-card {
+      border-radius: var(--r-lg); padding: 36px 28px; position: relative; overflow: hidden;
+      border: 1px solid var(--border); background: var(--white);
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease), box-shadow .2s;
+    }
+    .report-card.visible { opacity: 1; transform: translateY(0); }
+    .report-card:hover { box-shadow: var(--shadow-lg); }
+    .report-card.report-accent { background: var(--orange); border-color: var(--orange); }
+    .report-card.report-dark { background: var(--gray-900); border-color: var(--gray-900); }
+    .report-num {
+      font-family: var(--font-display); font-size: 72px; font-weight: 800;
+      line-height: 1; margin-bottom: 4px; display: block; position: absolute; bottom: 16px; right: 20px;
+    }
+    .report-card .report-num { color: rgba(0,0,0,.04); }
+    .report-card.report-accent .report-num { color: rgba(255,255,255,.12); }
+    .report-card.report-dark .report-num { color: rgba(255,255,255,.06); }
+    .report-icon-wrap { margin-bottom: 18px; }
+    .report-icon-wrap svg { width: 26px; height: 26px; }
+    .report-card .report-icon-wrap svg { color: var(--orange); }
+    .report-card.report-accent .report-icon-wrap svg { color: rgba(255,255,255,.9); }
+    .report-card.report-dark .report-icon-wrap svg { color: var(--orange); }
+    .report-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+    .report-card .report-card h3 { color: var(--black); }
+    .report-card.report-accent h3 { color: var(--white); }
+    .report-card.report-dark h3 { color: var(--white); }
+    .report-card p { font-size: 13.5px; line-height: 1.8; }
+    .report-card p { color: var(--gray-500); }
+    .report-card.report-accent p { color: rgba(255,255,255,.75); }
+    .report-card.report-dark p { color: rgba(255,255,255,.5); }
+    .report-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+    .report-card .badge { background: var(--orange-pale); color: var(--orange); }
+    .report-card.report-accent .badge { background: rgba(255,255,255,.2); color: rgba(255,255,255,.9); }
+    .report-card.report-dark .badge { background: rgba(255,255,255,.1); color: rgba(255,255,255,.6); }
+
+    /* ─── INTEGRATIONS ─── */
+    .int-section { padding: 96px 0; background: var(--white); }
+    .int-header { max-width: 580px; margin-bottom: 8px; }
+    .int-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 56px; }
+    .int-list { display: flex; flex-direction: column; gap: 12px; }
+    .int-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px; border-radius: var(--r-lg);
+      background: var(--gray-50); border: 1px solid var(--border);
+      transition: border-color .2s, box-shadow .2s;
+      opacity: 0; transform: translateX(-14px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .2s;
+    }
+    .int-item.visible { opacity: 1; transform: translateX(0); }
+    .int-item:hover { border-color: var(--orange-mid); box-shadow: 0 4px 16px rgba(232,89,12,.07); }
+    .int-dot-wrap {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--orange-pale); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .int-dot-wrap svg { width: 15px; height: 15px; color: var(--orange); }
+    .int-item h5 { font-size: 14px; font-weight: 700; margin-bottom: 3px; color: var(--black); }
+    .int-item p { font-size: 13px; color: var(--gray-500); }
+    .int-visual {
+      background: var(--gray-50); border-radius: var(--r-lg);
+      border: 1px solid var(--border); padding: 28px;
+      display: flex; flex-direction: column; gap: 0; align-items: stretch;
+    }
+    .flow-node {
+      padding: 14px 18px; border-radius: 10px;
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid var(--border); background: var(--white);
+    }
+    .flow-node-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--orange-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .flow-node-icon svg { width: 16px; height: 16px; color: var(--orange); }
+    .flow-node p { font-size: 13px; font-weight: 600; margin: 0; color: var(--black); }
+    .flow-node small { font-size: 11px; color: var(--gray-500); }
+    .flow-node.center-node { background: var(--orange); border-color: var(--orange); }
+    .flow-node.center-node .flow-node-icon { background: rgba(255,255,255,.2); }
+    .flow-node.center-node .flow-node-icon svg { color: var(--white); }
+    .flow-node.center-node p { color: var(--white); }
+    .flow-node.center-node small { color: rgba(255,255,255,.65); }
+    .flow-connector { display: flex; align-items: center; justify-content: center; padding: 6px 0; }
+    .flow-connector-line { width: 2px; height: 20px; background: var(--border); }
+    .flow-connector-arrow { width: 7px; height: 7px; border-right: 2px solid var(--border); border-bottom: 2px solid var(--border); transform: rotate(45deg); margin-top: -4px; }
+
+    /* ─── MOBILE ─── */
+    .mobile-section { padding: 96px 0; background: var(--gray-100); }
+    .mobile-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .mobile-points { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+    .mob-point {
+      display: flex; gap: 14px; align-items: flex-start;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease);
+    }
+    .mob-point.visible { opacity: 1; transform: translateY(0); }
+    .mob-point-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--orange-pale); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .mob-point-icon svg { width: 20px; height: 20px; color: var(--orange); }
+    .mob-point h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--black); }
+    .mob-point p { font-size: 13px; color: var(--gray-500); line-height: 1.7; }
+    .phone-outer { display: flex; justify-content: center; }
+    .phone-frame { max-width: 240px; background: var(--gray-900); border-radius: 38px; padding: 12px; box-shadow: 0 32px 64px rgba(0,0,0,.18); }
+    .phone-inner { background: var(--gray-900); border-radius: 26px; aspect-ratio: 9/19.5; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .phone-screenshot { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+
+    /* ─── ROADMAP ─── */
+    .roadmap-section { padding: 96px 0; background: var(--white); }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 52px; }
+    .roadmap-card {
+      background: var(--gray-50); border-radius: var(--r-lg);
+      padding: 32px; position: relative;
+      border: 1px solid var(--border);
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease), box-shadow .2s, border-color .2s;
+    }
+    .roadmap-card.visible { opacity: 1; transform: translateY(0); }
+    .roadmap-card:hover { box-shadow: var(--shadow-md); border-color: var(--orange-mid); }
+    .coming-tag {
+      display: inline-block; background: var(--orange-pale); color: var(--orange);
+      font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px;
+    }
+    .roadmap-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--black); }
+    .roadmap-card p { font-size: 13.5px; color: var(--gray-500); line-height: 1.75; }
+    /* ─── FOOTER ─── */
+    footer { background: var(--gray-900); color: rgba(255,255,255,.5); padding: 60px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+    .footer-brand p { font-size: 13px; margin-top: 12px; line-height: 1.8; }
+    .footer-col h5 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; font-weight: 700; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.4); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom span { font-size: 12px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .diff-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr 1fr; }
+      .reports-grid { grid-template-columns: 1fr; }
+      .int-layout { grid-template-columns: 1fr; }
+      .mobile-layout { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-cell::after { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--white); padding: 18px 24px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); z-index: 99; }
+      .nav-toggle { display: flex; }
+      .nav { position: relative; }
+      .feat-tabs {
+        flex-direction: column; width: 100%; gap: 6px;
+        padding: 7px;
+      }
+      .feat-tab {
+        width: 100%; justify-content: center;
+        padding: 13px 18px; font-size: 13.5px;
+      }
+      .carousel-section { padding: 64px 0; }
+      .carousel-wrapper { padding: 0 38px; }
+      .carousel-arrow { width: 34px; height: 34px; }
+      .carousel-arrow.prev { left: 0; }
+      .carousel-arrow.next { right: 0; }
+      .carousel-arrow svg { width: 15px; height: 15px; }
+      .carousel-label h4 { font-size: 13.5px; }
+      .carousel-label p { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="42" height="42" rx="8" fill="#E8590C"/>
+          <rect x="7" y="22" width="6" height="13" fill="white" opacity=".7"/>
+          <rect x="15" y="14" width="12" height="21" fill="white"/>
+          <rect x="29" y="19" width="6" height="16" fill="white" opacity=".7"/>
+          <rect x="17" y="17" width="3" height="3" fill="#E8590C"/>
+          <rect x="22" y="17" width="3" height="3" fill="#E8590C"/>
+          <rect x="17" y="23" width="3" height="3" fill="#E8590C"/>
+          <rect x="22" y="23" width="3" height="3" fill="#E8590C"/>
+          <rect x="5" y="34" width="32" height="2" rx="1" fill="white" opacity=".4"/>
+        </svg>
+        <span class="nav-brand">ARG<span>O</span>Z</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About Argoz</a>
+        <a href="#differentiators">Why Argoz</a>
+        <a href="#features">Features</a>
+        <a href="#reports">Reports</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#mobile">Mobile</a>
+        <a href="#contact" class="nav-cta">Request Demo</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <h1>Powering Smarter <br/><em>Real Estate leads,</em> with Intelligent CRM.</h1> 
+      <p class="hero-desc">
+        Argoz is a fully configurable CRM built around real estate business rules — lead lifecycles, SLA frameworks, distribution policies, multi-channel campaign management, and ROI tracking — designed from a real estate perspective, not a software one.
+      </p>
+      <div class="hero-trust">
+        <span class="trust-label">Trusted for</span>
+        <div class="trust-pills">
+          <span class="trust-pill">Lead Management</span>
+          <span class="trust-pill">SLA Tracking</span>
+          <span class="trust-pill">Campaign ROI</span>
+          <span class="trust-pill">ERP Integration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container" style="padding:0;">
+    <div class="stats-inner">
+      <div class="stat-cell">
+        <span class="stat-num"><span class="stat-num-counter" data-target="100" data-suffix="%">0%</span></span>
+        <div class="stat-bar"></div>
+        <div class="stat-label">Real Estate–Focused Design</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num"><span class="stat-num-counter" data-target="360" data-suffix="°">0°</span></span>
+        <div class="stat-bar"></div>
+        <div class="stat-label">Lead-to-Deal Visibility</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" style="color:var(--orange);">∞</span>
+        <div class="stat-bar"></div>
+        <div class="stat-label">Customizable Workflows & Policies</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT ARGOZ -->
+<section class="about-section sec-alt" id="about">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">About Argoz</div>
+      <h2 class="sec-title">A CRM Born Inside Real Estate,<br/>Not Adapted For It</h2>
+    </div>
+    <div class="about-layout">
+      <div class="about-text">
+        <p class="sec-sub" style="max-width:520px;">Argoz started with a simple observation: real estate teams were forcing their business into generic CRMs that were never built for lead lifecycles, SLA pressure, or broker-driven distribution. So we built Argoz from the ground up around the way real estate actually operates.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="about-point-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <p><strong>Built by people who understand the industry</strong> — every module reflects real workflows, not assumptions borrowed from generic sales software.</p>
+          </div>
+          <div class="about-point">
+            <div class="about-point-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <p><strong>Configurable instead of prescriptive</strong> — your team's policies define how Argoz behaves, never the other way around.</p>
+          </div>
+          <div class="about-point">
+            <div class="about-point-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <p><strong>Connected by design</strong> — sales, marketing, and operations finally share one source of truth.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-label">What Argoz Is Built Around</div>
+        <div class="about-pillars">
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <h5>Lead Lifecycles</h5>
+            <p>Fresh to closed, fully tracked</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <h5>SLA Frameworks</h5>
+            <p>Stage-level timers & escalation</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+            <h5>Distribution Policies</h5>
+            <p>Rules your team controls</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <h5>Campaign ROI</h5>
+            <p>Marketing tied to revenue</p>
+          </div>
+        </div>
+        <div class="about-quote">
+          <span>"Every rule here started as a workaround real teams needed in the field."</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATORS -->
+<section class="diff-section" id="differentiators">
+  <div class="container">
+    <div class="diff-header center">
+      <div class="eyebrow">What Sets Us Apart</div>
+      <h2 class="sec-title">Rooted in Real Estate Practice,<br/>Not Software Theory</h2> 
+      <p class="sec-sub center">Argoz was born from a deep understanding of real estate pain points — not from fitting a generic CRM template into the industry.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <span class="diff-num">01</span>
+        <div class="diff-card-head">
+          <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h3>Built Around How Real Estate Actually Works</h3>
+        </div>
+        <p>Every rule reflects real estate operations. Lead origins (Direct vs. Broker) drive distinct SLA policies. Stage logic — Fresh, Interested, Follow-up, Meeting, Frozen — each carry their own SLA clock and reminder cycle.</p>
+      </div>
+      <div class="diff-card">
+        <span class="diff-num">02</span>
+        <div class="diff-card-head">
+          <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Every Policy Is Configurable — Nothing Hard-Coded</h3>
+        </div>
+        <p>SLA durations, distribution methods, scope modes, retry counts, walk-in handling — you define them all, and Argoz adapts to your team's process.</p>
+      </div>
+      <div class="diff-card">
+        <span class="diff-num">03</span>
+        <div class="diff-card-head">
+          <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Real-Time SLA Monitoring & Auto-Escalation</h3>
+        </div>
+        <p>Every lead is tracked against its SLA from the moment assigned. Breach events trigger automatic redistribution, retry cycles, or team-level escalation — per rules you define, zero manual intervention.</p>
+      </div>
+      <div class="diff-card">
+        <span class="diff-num">04</span>
+        <div class="diff-card-head">
+          <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>Seamless ERP & Third-Party Integration</h3>
+        </div>
+        <p>Argoz connects with any ERP or external platform, creating a unified data flow. Campaign budgets, finance approvals, and ROI data move automatically — eliminating silos between sales, marketing, and operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat-section sec-alt" id="features">
+  <div class="container">
+    <div class="feat-header center">
+      <div class="eyebrow">Core Features</div>
+      <h2 class="sec-title">Everything a Real Estate<br/>Team Needs, Built In</h2>
+      <p class="sec-sub center">Purpose-built modules for developers, brokers, agents, and operations teams.</p>
+    </div>
+    <div class="feat-tabs" role="tablist">
+      <button class="feat-tab active" onclick="switchTab(this,'leads')" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Lead Management</span>
+      </button>
+      <button class="feat-tab" onclick="switchTab(this,'marketing')" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Marketing Campaigns</span>
+      </button>
+      <button class="feat-tab" onclick="switchTab(this,'ops')" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Operations & Config</span>
+      </button>
+    </div>
+
+    <div class="feat-panel active" id="panel-leads">
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>Round Robin & By Turn Distribution</h4>
+          <p>Two configurable automatic distribution methods: Round Robin assigns leads to the salesman with fewest active leads, while By Turn uses fixed sequential rotation. Both support language pre-filtering and three scope modes.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h4>SLA Framework with Stage-Level Timers</h4>
+          <p>Every lead stage — Fresh, Interested, Follow-up, Meeting, Not Reached, Frozen — carries its own configurable SLA clock. Expiry triggers redistribution or escalation per your configured policy.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h4>8 Lead Sources with Source-Specific Rules</h4>
+          <p>Argoz handles every lead entry point: Self-Generated, Campaign, Broker, Walk-in, Call Center, Exhibition, Referral, and Existing Client — each with its own distribution and assignment rules.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h4>Automated Retry & Team Escalation</h4>
+          <p>When an SLA expires without contact, Argoz applies a sequential retry cycle — passing the lead through each salesman before escalating to the next team. Configurable retry counts per team.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <h4>Reminders, Follow-ups & Meeting Scheduling</h4>
+          <p>Automatic reminders for every active lead stage. Follow-up and meeting stages let salesmen schedule specific date-times with alerts. All history, notes, and stage changes are preserved even after rotation.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h4>Full Lead Audit Trail & Reactivation</h4>
+          <p>Every lead action — assignment, stage change, contact attempt, note, and SLA event — is logged permanently. Inactive leads can be reactivated and redistributed using the same distribution rules.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-panel" id="panel-marketing">
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <h4>Multi-Channel Campaign Management</h4>
+          <p>Plan, launch, and monitor campaigns across email, SMS, social, and digital channels — all from a single unified interface.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <h4>Campaign ROI Tracking</h4>
+          <p>Measure the return on every campaign with lead attribution, cost-per-lead analysis, and conversion rate tracking across sources.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <h4>Audience Segmentation</h4>
+          <p>Target specific buyer profiles, project interests, or geographic segments with precision — ensuring the right message reaches the right prospect.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h4>Lead Source Attribution</h4>
+          <p>Automatically tag every incoming lead with its campaign source. Know exactly which initiatives drive the best quality leads.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+          <h4>Campaign Budget Control</h4>
+          <p>Set spending limits, allocate budgets by channel or project, and receive alerts when campaigns approach their thresholds.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h4>Automation Integrations (Coming Soon)</h4>
+          <p>Connect with Make.com, Zapier, and more to automatically pull leads from Meta Ads, Google Ads, portals, and external sources.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-panel" id="panel-ops">
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h4>Role-Based Permissions</h4>
+          <p>Define exactly what each user, team, or manager can see, do, and report on. From field-level access to module visibility — full control is yours.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+          <h4>Configurable Lead Distribution Policies</h4>
+          <p>Build your own distribution logic: round-robin, skill-based, capacity-based, or time-based routing — with override rules for priority leads.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <h4>Custom SLA Rules & Escalation Paths</h4>
+          <p>Set response-time requirements for every lead tier or source. Define automatic escalation chains when agents miss response windows.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h4>Team & Branch Management</h4>
+          <p>Manage multiple teams, offices, or branches within a single Argoz instance. Each operates independently while management has a unified view.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <h4>Real-Time Notifications</h4>
+          <p>Agents and managers receive instant alerts for new leads, status changes, missed SLAs, hot opportunities, and system events — in real time.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></svg></div>
+          <h4>Performance Monitoring Dashboard</h4>
+          <p>Live team and individual KPI tracking. Managers see agent call volumes, conversion rates, SLA adherence, and pipeline health in one view.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAROUSEL / SYSTEM PREVIEW -->
+<section class="carousel-section" id="screenshots">
+  <div class="container">
+    <div class="screenshots-intro center">
+      <div class="eyebrow">System Preview</div>
+      <h2 class="sec-title">See Argoz in Action</h2>
+      <p class="sec-sub center">A clean, intuitive interface designed for real estate professionals — not engineers. Every screen is crafted for speed, clarity, and ease of use.</p>
+    </div>
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow prev" id="carouselPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide" data-index="0" data-title="Main Dashboard">
+            <div class="carousel-img-wrap">
+              <img src="lead-history.png" alt="Main Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                <span>Lead History</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Lead History</h4><p>Lead History with all activities and lifecycle</p></div>
+          </div>
+          <div class="carousel-slide" data-index="1" data-title="Lead Management Module">
+            <div class="carousel-img-wrap">
+              <img src="all-leads.png" alt="Lead Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span>Lead Management</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Lead Management Module</h4><p>Full lead board with status tracking & agent assignment</p></div>
+          </div>
+          <div class="carousel-slide" data-index="2" data-title="Marketing Campaigns">
+            <div class="carousel-img-wrap">
+              <img src="markrting-campaigns.png" alt="Marketing Campaigns" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Marketing Campaigns</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Marketing Campaigns</h4><p>Campaign calendar, source attribution & budget tracking</p></div>
+          </div>
+          <div class="carousel-slide" data-index="3" data-title="Reports & Analytics">
+            <div class="carousel-img-wrap">
+              <img src="financial-reports.png" alt="Reports Analytics" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Financial & Marketing Reports</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Financial & Marketing Reports</h4><p>Interactive, real-time financial & marketing reports</p></div>
+          </div>
+          <div class="carousel-slide" data-index="3" data-title="Reports & Analytics">
+            <div class="carousel-img-wrap">
+              <img src="sales-performance-report.png" alt="Reports Analytics" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Sales Performance Reports</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Sales Performance Reports</h4><p>Interactive, real-time Sales Performance reports</p></div>
+          </div>
+
+          <div class="carousel-slide" data-index="3" data-title="Reports & Analytics">
+            <div class="carousel-img-wrap">
+              <img src="leads-analysis-report.png" alt="Reports Analytics" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Leads Analysis Reports</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Leads Analysis Reports</h4><p>Interactive, real-time Leads reports</p></div>
+          </div>
+
+          <div class="carousel-slide" data-index="5" data-title="SLA Monitoring">
+            <div class="carousel-img-wrap">
+              <img src="manual-distribution.png" alt="SLA Monitoring" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>manual Distribution</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>manual Distribution</h4><p>manual Distribution for leads based on policies</p></div>
+          </div>
+
+          <div class="carousel-slide" data-index="6" data-title="Team Management">
+            <div class="carousel-img-wrap">
+              <img src="user-directory.png" alt="Team Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Users Directory</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Users Directory</h4><p>Role assignments & custom overrides</p></div>
+          </div>
+
+          <div class="carousel-slide" data-index="7" data-title="Real-Time Notifications">
+            <div class="carousel-img-wrap">
+              <img src="notifications.png" alt="Real-Time Notifications" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:block;"/>
+              <div class="carousel-img-placeholder" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span>Real-Time Notifications</span>
+              </div>
+            </div>
+            <div class="carousel-label"><h4>Real-Time Notifications</h4><p>Instant alerts for leads, SLAs & system events</p></div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow next" id="carouselNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="" style="display:none;"/>
+    <div class="lightbox-placeholder" id="lightboxPlaceholder" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      <span id="lightboxPlaceholderText"></span>
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<section class="reports-section sec-alt" id="reports">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Analytics & Reports</div>
+      <h2 class="sec-title">Data-Driven Decisions,<br/>At Every Level</h2>
+      <p class="sec-sub center">From individual agent KPIs to company-wide financial performance — Argoz delivers reports that matter to the people who need them.</p>
+    </div>
+    <div class="reports-grid">
+      <div class="report-card report-dark">
+        <div class="report-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <h3>Sales Performance Reports</h3>
+        <p>Track individual and team conversion rates, call volumes, SLA adherence, and pipeline activity — in real time.</p>
+        <div class="report-badges">
+          <span class="badge">Agent KPIs</span>
+          <span class="badge">Conversion Rate</span>
+          <span class="badge">SLA Compliance</span>
+        </div>
+        <span class="report-num">01</span>
+      </div>
+      <div class="report-card report-accent">
+        <div class="report-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Campaign ROI & Lead Attribution</h3>
+        <p>Know exactly which campaigns generate the highest-quality leads and the best return — broken down by source, channel, and cost.</p>
+        <div class="report-badges">
+          <span class="badge">Cost per Lead</span>
+          <span class="badge">Source Attribution</span>
+          <span class="badge">ROI Breakdown</span>
+        </div>
+        <span class="report-num">02</span>
+      </div>
+      <div class="report-card">
+        <div class="report-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Financial & ERP-Linked Reports</h3>
+        <p>Reconcile deals, revenue milestones, payment status, and budget allocations directly from your connected ERP data.</p>
+        <div class="report-badges">
+          <span class="badge">Revenue Tracking</span>
+          <span class="badge">ERP Sync</span>
+          <span class="badge">Budget vs Actual</span>
+        </div>
+        <span class="report-num">03</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="int-section" id="integrations">
+  <div class="container">
+    <div class="int-header center">
+      <div class="eyebrow">Integrations</div>
+      <h2 class="sec-title">Connected to Your<br/>Entire Business Stack</h2>
+      <p class="sec-sub center">Argoz integrates with the tools and systems you already use — eliminating silos and keeping data flowing across your entire operation.</p>
+    </div>
+    <div class="int-layout">
+      <div class="int-list">
+        <div class="int-item">
+          <div class="int-dot-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
+          <div><h5>ERP System Connectivity</h5><p>Sync with SAP, Oracle, or any custom ERP to keep finance and sales aligned automatically.</p></div>
+        </div>
+        <div class="int-item">
+          <div class="int-dot-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div><h5>Marketing Automation (Make.com & Zapier)</h5><p>Pull leads automatically from Meta Ads, Google Ads, and portals without manual intervention.</p></div>
+        </div>
+        <div class="int-item">
+          <div class="int-dot-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><h5>Property Portal Connections</h5><p>Automatically import leads from any digital portal or listing platform directly into Argoz.</p></div>
+        </div>
+        <div class="int-item">
+          <div class="int-dot-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><h5>Communication Platform Sync</h5><p>Connect your WhatsApp, email, and VoIP systems so every interaction is captured automatically.</p></div>
+        </div>
+        <div class="int-item">
+          <div class="int-dot-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div><h5>Custom API Connections</h5><p>Use Argoz's open API to connect any custom-built internal system or specialized software tool.</p></div>
+        </div>
+      </div>
+      <div class="int-visual">
+        <div class="flow-node">
+          <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
+          <div><p>ERP System</p><small>SAP / Oracle / Custom</small></div>
+        </div>
+        <div class="flow-connector"><div style="display:flex;flex-direction:column;align-items:center;"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div></div>
+        <div class="flow-node center-node">
+          <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div><p>ARGOZ CRM</p><small>Central Data Hub</small></div>
+        </div>
+        <div class="flow-connector"><div style="display:flex;flex-direction:column;align-items:center;"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div></div>
+        <div class="flow-node">
+          <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><p>Property Portals</p><small>Listing & Lead Sources</small></div>
+        </div>
+        <div class="flow-connector"><div style="display:flex;flex-direction:column;align-items:center;"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div></div>
+        <div class="flow-node">
+          <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><p>Communication Tools</p><small>WhatsApp / Email / VoIP</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE -->
+<section class="mobile-section" id="mobile">
+  <div class="container">
+    <div class="mobile-layout">
+      <div>
+        <div class="eyebrow">Mobile-Ready</div>
+        <h2 class="sec-title">Your CRM, Wherever<br/>Your Team Operates</h2>
+        <p class="sec-sub">Real estate happens in the field. Argoz is fully responsive on every screen size — agents can update leads, log calls, and access dashboards from their phone without compromise.</p>
+        <div class="mobile-points">
+          <div class="mob-point">
+            <div class="mob-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div><h4>Fully Responsive Design</h4><p>Every module, form, and dashboard adapts perfectly to any screen size — phone, tablet, or desktop.</p></div>
+          </div>
+          <div class="mob-point">
+            <div class="mob-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div><h4>Real-Time Push Notifications</h4><p>Agents receive instant lead alerts and task reminders directly on their mobile device — never miss a hot lead again.</p></div>
+          </div>
+          <div class="mob-point">
+            <div class="mob-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h4>Secure Access Anywhere</h4><p>Role-based security and authentication ensures your data is protected regardless of device or location.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-outer">
+        <div class="phone-frame">
+          <div class="phone-inner">
+            <img class="phone-screenshot" src="data:image/png;base64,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" alt="Argoz CRM mobile permission preview screen"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap-section sec-alt" id="roadmap">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Coming Soon</div>
+      <h2 class="sec-title">What We Are Building Next</h2>
+      <p class="sec-sub center">Argoz is in active development. Here's what's on the horizon.</p>
+    </div>
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <div class="coming-tag">In Development</div>
+        <h4>🔗 Automation Engine (Make.com & Zapier)</h4>
+        <p>Pull leads automatically from Meta Ads, Google Ads, property portals, and any other digital source — using no-code automation connectors, with zero manual intervention.</p>
+      </div>
+      <div class="roadmap-card">
+        <div class="coming-tag">Planned</div>
+        <h4>🤝 After-Sales Module</h4>
+        <p>Manage the customer relationship beyond the deal — handover tracking, maintenance requests, client communication, and satisfaction follow-up, all in one place.</p>
+      </div>
+      <div class="roadmap-card">
+        <div class="coming-tag">Planned</div>
+        <h4>💰 Complete Finance Module</h4>
+        <p>Contracts, invoices, collections, checks, financial statements, and financial analysis — covering the full money trail from sale to settlement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+          <svg width="30" height="30" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="42" height="42" rx="8" fill="#E8590C"/>
+            <rect x="7" y="22" width="6" height="13" fill="white" opacity=".7"/>
+            <rect x="15" y="14" width="12" height="21" fill="white"/>
+            <rect x="29" y="19" width="6" height="16" fill="white" opacity=".7"/>
+            <rect x="17" y="17" width="3" height="3" fill="#E8590C"/>
+            <rect x="22" y="17" width="3" height="3" fill="#E8590C"/>
+            <rect x="17" y="23" width="3" height="3" fill="#E8590C"/>
+            <rect x="22" y="23" width="3" height="3" fill="#E8590C"/>
+            <rect x="5" y="34" width="32" height="2" rx="1" fill="white" opacity=".4"/>
+          </svg>
+          <span style="font-size:18px; font-weight:800; color:white; letter-spacing:.05em; font-family:var(--font-body);">ARGOZ</span>
+        </div>
+        <p>A CRM shaped by real estate operations — customized, connected, and built for the teams who sell, manage, and develop property.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Lead Management</a></li>
+          <li><a href="#features">Marketing Campaigns</a></li>
+          <li><a href="#reports">Reports & Analytics</a></li>
+          <li><a href="#integrations">Integrations</a></li>
+          <li><a href="#mobile">Mobile Access</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About argoz</a></li>
+          <li><a href="#differentiators">Why argoz</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Get Started</h5>
+        <ul>
+          <li><a href="#">Request a Demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Argoz CRM. All rights reserved.</span>
+      <span style="color:var(--orange);">Built for Real Estate. Trusted by Professionals.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(btn, panelId) {
+    document.querySelectorAll('.feat-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.feat-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + panelId).classList.add('active');
+    setTimeout(() => {
+      document.querySelectorAll('#panel-' + panelId + ' .feat-card').forEach((el,i) => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), i * 60);
+      });
+    }, 20);
+  }
+
+  document.getElementById('navToggle').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feat-card, .diff-card, .report-card, .roadmap-card, .mob-point, .int-item, .pillar-card, .about-point').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.08 + 's';
+    revealObs.observe(el);
+  });
+
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.stat-num-counter').forEach(counter => {
+          const target = parseInt(counter.dataset.target);
+          const suffix = counter.dataset.suffix || '';
+          let current = 0;
+          const step = Math.ceil(target / 50);
+          const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            counter.textContent = current + suffix;
+            if (current >= target) clearInterval(timer);
+          }, 25);
+        });
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsStrip = document.querySelector('.stats-strip');
+  if (statsStrip) statsObs.observe(statsStrip);
+
+  (function() {
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const dotsWrap = document.getElementById('carouselDots');
+    const GAP = 24;
+    function getVisible() {
+      const w = window.innerWidth;
+      if (w <= 640) return 1;
+      if (w <= 960) return 2;
+      return 3;
+    }
+    let VISIBLE = getVisible();
+    let current = 0;
+    let maxIndex = slides.length - VISIBLE;
+
+    function rebuildDots() {
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i <= maxIndex; i++) {
+        const d = document.createElement('button');
+        d.className = 'carousel-dot' + (i === current ? ' active' : '');
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+      }
+    }
+    rebuildDots();
+
+    function slideWidth() {
+      return (track.parentElement.offsetWidth - GAP * (VISIBLE - 1)) / VISIBLE;
+    }
+    function goTo(idx) {
+      current = Math.max(0, Math.min(idx, maxIndex));
+      track.style.transform = `translateX(-${current * (slideWidth() + GAP)}px)`;
+      dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current >= maxIndex;
+    }
+    function setSizes() { slides.forEach(s => { s.style.flex = `0 0 ${slideWidth()}px`; }); }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+    window.addEventListener('resize', () => {
+      const newVisible = getVisible();
+      if (newVisible !== VISIBLE) {
+        VISIBLE = newVisible;
+        maxIndex = slides.length - VISIBLE;
+        current = Math.min(current, maxIndex);
+        rebuildDots();
+      }
+      setSizes(); goTo(current);
+    });
+    setSizes(); goTo(0);
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbPH = document.getElementById('lightboxPlaceholder');
+    const lbPHText = document.getElementById('lightboxPlaceholderText');
+    const lbCaption = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+
+    slides.forEach(slide => {
+      slide.addEventListener('click', () => {
+        const img = slide.querySelector('img');
+        const title = slide.dataset.title || '';
+        const hasSrc = img && img.src && !img.src.endsWith('/') && img.naturalWidth > 0;
+        lbCaption.textContent = title;
+        if (hasSrc) { lbImg.src = img.src; lbImg.alt = title; lbImg.style.display = 'block'; lbPH.style.display = 'none'; }
+        else { lbImg.style.display = 'none'; lbPH.style.display = 'flex'; lbPHText.textContent = title; }
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLB() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+    lbClose.addEventListener('click', closeLB);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLB(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLB(); });
+  })();
+</script>
+</body>
+</html>
